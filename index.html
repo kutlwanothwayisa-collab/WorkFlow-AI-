@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WorkFlow — AI Workplace Productivity Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wordmark">
+    <span class="wordmark__mark">WF</span>
+    <div>
+      <h1>WorkFlow</h1>
+      <p class="tagline">AI Workplace Productivity Assistant</p>
+    </div>
+  </div>
+
+  <div class="topbar__right">
+    <div class="counter" title="Rough estimate of manual time saved this session">
+      <span class="counter__label">Time saved this session</span>
+      <span class="counter__value" id="timeSaved">00:00</span>
+    </div>
+    <button class="btn btn--ghost" id="openSettings">⚙ API Settings</button>
+  </div>
+</header>
+
+<main class="binder">
+
+  <!-- Binder tab navigation -->
+  <nav class="tabs" aria-label="Assistant features">
+    <button class="tab tab--email is-active" data-panel="email">
+      <span class="tab__index">01</span>
+      <span class="tab__label">Email<br>Generator</span>
+    </button>
+    <button class="tab tab--meeting" data-panel="meeting">
+      <span class="tab__index">02</span>
+      <span class="tab__label">Meeting<br>Summarizer</span>
+    </button>
+    <button class="tab tab--planner" data-panel="planner">
+      <span class="tab__index">03</span>
+      <span class="tab__label">Task<br>Planner</span>
+    </button>
+  </nav>
+
+  <!-- Page surface -->
+  <section class="page">
+
+    <!-- ===================== EMAIL GENERATOR ===================== -->
+    <article class="panel is-active" id="panel-email">
+      <header class="panel__head">
+        <h2>Smart Email Generator</h2>
+        <p>Draft a context-aware email in seconds. Pick a tone and audience, add your key points, and let WorkFlow write the first pass.</p>
+      </header>
+
+      <form class="form" id="form-email">
+        <div class="field-row">
+          <label>
+            Audience
+            <select name="audience">
+              <option value="client">Client</option>
+              <option value="manager">Manager</option>
+              <option value="team">Team member</option>
+              <option value="external partner">External partner</option>
+            </select>
+          </label>
+          <label>
+            Tone
+            <select name="tone">
+              <option value="formal">Formal</option>
+              <option value="informal">Informal / friendly</option>
+              <option value="persuasive">Persuasive</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Purpose of the email
+          <input type="text" name="purpose" placeholder="e.g. Request a 3-day deadline extension on the Q3 report" required />
+        </label>
+
+        <label>
+          Key points to include <span class="hint">(one per line)</span>
+          <textarea name="points" rows="4" placeholder="e.g.&#10;Client feedback arrived later than expected&#10;Need extra time for QA&#10;New deadline: Friday" required></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--primary">Generate email</button>
+      </form>
+
+      <div class="output" id="output-email" hidden>
+        <div class="output__head">
+          <span>Draft</span>
+          <button class="btn btn--tiny" data-copy="output-email">Copy</button>
+        </div>
+        <pre class="output__body"></pre>
+        <p class="disclaimer">⚠ AI-generated draft — review tone, facts, and names before sending.</p>
+      </div>
+    </article>
+
+    <!-- ===================== MEETING SUMMARIZER ===================== -->
+    <article class="panel" id="panel-meeting">
+      <header class="panel__head">
+        <h2>Meeting Notes Summarizer</h2>
+        <p>Paste raw or messy meeting notes. WorkFlow pulls out the summary, decisions, action items, and deadlines.</p>
+      </header>
+
+      <form class="form" id="form-meeting">
+        <label>
+          Raw meeting notes
+          <textarea name="notes" rows="10" placeholder="Paste your meeting notes or transcript here..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary">Summarize notes</button>
+      </form>
+
+      <div class="output" id="output-meeting" hidden>
+        <div class="output__head">
+          <span>Summary</span>
+          <button class="btn btn--tiny" data-copy="output-meeting">Copy</button>
+        </div>
+        <pre class="output__body"></pre>
+        <p class="disclaimer">⚠ Verify action items and deadlines against the original notes before distributing.</p>
+      </div>
+    </article>
+
+    <!-- ===================== TASK PLANNER ===================== -->
+    <article class="panel" id="panel-planner">
+      <header class="panel__head">
+        <h2>AI Task Planner</h2>
+        <p>List what's on your plate. WorkFlow prioritizes by urgency and importance and builds a structured plan.</p>
+      </header>
+
+      <form class="form" id="form-planner">
+        <label>
+          Tasks <span class="hint">(one per line — include deadlines if you have them)</span>
+          <textarea name="tasks" rows="8" placeholder="e.g.&#10;Finish Q3 report — due Friday&#10;Reply to client emails&#10;Prep slides for Monday standup&#10;Book venue for team offsite" required></textarea>
+        </label>
+        <label>
+          Planning horizon
+          <select name="horizon">
+            <option value="today">Today</option>
+            <option value="this week" selected>This week</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn--primary">Build my plan</button>
+      </form>
+
+      <div class="output" id="output-planner" hidden>
+        <div class="output__head">
+          <span>Plan</span>
+          <button class="btn btn--tiny" data-copy="output-planner">Copy</button>
+        </div>
+        <pre class="output__body"></pre>
+        <p class="disclaimer">⚠ Priorities are AI suggestions based on what you typed — adjust for context it doesn't know.</p>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Built for the CAPACITI AI Skill Accelerator Programme · Responsible AI: outputs are drafts, not final decisions — always review before acting on them.</p>
+</footer>
+
+<!-- ===================== SETTINGS MODAL ===================== -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal__card">
+    <h3>API Settings</h3>
+    <p class="hint">Your key is stored only in this browser (localStorage) and is sent directly from your browser to the provider you choose. It is never sent anywhere else.</p>
+
+    <label>
+      Provider
+      <select id="provider">
+        <option value="openai">OpenAI (ChatGPT)</option>
+        <option value="gemini">Google Gemini</option>
+      </select>
+    </label>
+
+    <label>
+      API Key
+      <input type="password" id="apiKey" placeholder="sk-... or AIza..." />
+    </label>
+
+    <div class="modal__actions">
+      <button class="btn btn--ghost" id="closeSettings">Cancel</button>
+      <button class="btn btn--primary" id="saveSettings">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
